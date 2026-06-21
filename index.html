@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに合う投資スタイル診断</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E45;
+    --navy-light: #243B55;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6C0;
+    --cream: #FAF7F0;
+    --text-main: #1A1A2E;
+    --text-muted: #5A6A7A;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--navy);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 60px;
+  }
+
+  /* Header */
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 180px; height: 180px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  header h1 span { color: var(--gold-light); }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.5px;
+  }
+
+  /* Main */
+  main {
+    width: 100%;
+    max-width: 700px;
+    padding: 0 20px;
+    margin-top: 36px;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--gold);
+    white-space: nowrap;
+    letter-spacing: 1px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 36px 32px 28px;
+    animation: slideUp 0.4s cubic-bezier(.4,0,.2,1) both;
+    position: relative;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 32px; right: 32px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 1px;
+  }
+  .q-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .q-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: -18px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+    background: rgba(201,168,76,0.08);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 2px solid var(--gold);
+  }
+
+  /* Choices */
+  .choices { display: flex; flex-direction: column; gap: 12px; }
+  .choice-btn {
+    background: var(--white);
+    border: 1.5px solid #DDD8CC;
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .choice-btn:hover {
+    border-color: var(--gold);
+    background: #FFFDF5;
+    transform: translateX(4px);
+  }
+  .choice-btn:active { transform: translateX(2px) scale(0.99); }
+  .choice-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #CCC8BE;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .choice-btn:hover .choice-icon {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: #FDF8EC;
+  }
+  .choice-main { font-size: 14px; font-weight: 500; color: var(--text-main); line-height: 1.5; }
+  .choice-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+
+  /* Back */
+  .back-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.45);
+    font-size: 13px;
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    transition: color 0.2s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .back-btn:hover { color: var(--gold-light); }
+
+  /* Result Header */
+  .result-header {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: slideUp 0.4s ease both;
+  }
+  .result-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .result-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .result-subtitle { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  /* Method Card */
+  .method-card {
+    background: var(--cream);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    animation: slideUp 0.4s ease both;
+  }
+  .method-card:nth-child(2) { animation-delay: 0.08s; }
+  .method-card:nth-child(3) { animation-delay: 0.16s; }
+
+  .method-head {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .method-rank {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rank-1 { background: linear-gradient(135deg, #C9A84C, #E8C97A); color: var(--navy); }
+  .rank-2 { background: #E8EDF4; color: #4A6080; }
+  .rank-3 { background: #EEE8DE; color: #8A7060; }
+  .method-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px; font-weight: 600; color: var(--text-main);
+  }
+  .method-tag { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .method-best { margin-left: auto; }
+  .best-pill {
+    font-size: 10px;
+    background: #FDF3DC; color: #A07820;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.5px; font-weight: 500; white-space: nowrap;
+  }
+
+  .method-body { padding: 18px 24px 22px; }
+  .method-desc {
+    font-size: 13.5px; color: #3A4A5A;
+    line-height: 1.85; margin-bottom: 16px;
+  }
+  .method-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-bottom: 18px;
+  }
+  .stat-box {
+    background: var(--white); border-radius: 8px;
+    padding: 10px 6px; text-align: center;
+    border: 1px solid #EAE6DC;
+  }
+  .stat-label { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 4px; }
+  .stat-value { font-size: 13px; font-weight: 600; color: var(--text-main); }
+
+  /* Risk dots */
+  .risk-dots { display: flex; justify-content: center; gap: 3px; margin-top: 2px; }
+  .risk-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #DDD8CC;
+  }
+  .risk-dot.on-1 { background: #4CAF82; }
+  .risk-dot.on-2 { background: #8DBF5A; }
+  .risk-dot.on-3 { background: #C9A84C; }
+  .risk-dot.on-4 { background: #E07A3A; }
+  .risk-dot.on-5 { background: #C94C4C; }
+
+  /* Failure accordion */
+  .failure-section {
+    margin-bottom: 20px;
+    border: 1px solid #EAE6DC;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .failure-toggle {
+    width: 100%; background: #FDF8F0; border: none;
+    padding: 12px 16px; display: flex; align-items: center;
+    justify-content: space-between; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: background 0.2s;
+  }
+  .failure-toggle:hover { background: #FAF3E4; }
+  .failure-toggle-left {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .failure-toggle-icon { font-size: 14px; }
+  .failure-toggle-label {
+    font-size: 12px; font-weight: 600;
+    color: #8A5A2A; letter-spacing: 0.5px;
+  }
+  .failure-chevron {
+    font-size: 11px; color: #A08050;
+    transition: transform 0.25s ease;
+  }
+  .failure-chevron.open { transform: rotate(180deg); }
+  .failure-body {
+    display: none; padding: 14px 16px;
+    background: var(--white);
+  }
+  .failure-body.open { display: block; }
+  .failure-list { display: flex; flex-direction: column; gap: 10px; }
+  .failure-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border-radius: 8px;
+    background: #FFF9F0; border: 1px solid #F0E8D4;
+  }
+  .failure-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #C94C4C; color: white;
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .failure-text { font-size: 12.5px; color: #4A3A2A; line-height: 1.6; }
+  .failure-text strong { color: #8A3A1A; font-weight: 600; }
+
+  .method-points { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .point {
+    font-size: 12.5px; color: #4A5A6A;
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.6;
+  }
+  .point-icon { color: var(--gold); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Study Resources */
+  .study-section {
+    border-top: 1px solid #E8E4D8;
+    padding-top: 18px;
+  }
+  .study-title {
+    font-size: 11px; letter-spacing: 2px; color: var(--gold);
+    text-transform: uppercase; font-weight: 600;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .study-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+  }
+
+  .study-tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+  }
+  .study-tab {
+    background: #EEE9DE; border: none; border-radius: 20px;
+    padding: 5px 14px; font-size: 11px; font-weight: 600;
+    color: #7A6A50; cursor: pointer; transition: all 0.2s;
+    font-family: 'Noto Sans JP', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .study-tab.active { background: var(--gold); color: var(--navy); }
+  .study-tab:hover:not(.active) { background: #DDD8CC; }
+
+  .study-panel { display: none; }
+  .study-panel.active { display: block; }
+
+  /* Books */
+  .book-list { display: flex; flex-direction: column; gap: 10px; }
+  .book-item {
+    background: var(--white); border-radius: 10px;
+    padding: 12px 14px; border: 1px solid #EAE6DC;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .book-emoji { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .book-title { font-size: 13px; font-weight: 600; color: var(--text-main); line-height: 1.4; margin-bottom: 3px; }
+  .book-author { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .book-note { font-size: 11.5px; color: #4A6A6A; line-height: 1.5; }
+
+  /* YouTubers */
+  .yt-list { display: flex; flex-direction: column; gap: 10px; }
+  .yt-item {
+    background: var(--white); border-radius: 10px;
+    padding: 12px 14px; border: 1px solid #EAE6DC;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .yt-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF4444, #CC0000);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px; color: white; font-weight: 700;
+  }
+  .yt-name { font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 3px; }
+  .yt-focus { font-size: 11px; color: var(--gold); font-weight: 500; margin-bottom: 3px; }
+  .yt-note { font-size: 11.5px; color: #4A5A6A; line-height: 1.5; }
+
+  /* Investors */
+  .inv-list { display: flex; flex-direction: column; gap: 10px; }
+  .inv-item {
+    background: var(--white); border-radius: 10px;
+    padding: 12px 14px; border: 1px solid #EAE6DC;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .inv-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 15px;
+  }
+  .inv-name { font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 3px; }
+  .inv-title { font-size: 11px; color: var(--gold); font-weight: 500; margin-bottom: 3px; }
+  .inv-note { font-size: 11.5px; color: #4A5A6A; line-height: 1.5; }
+
+  /* Restart */
+  .restart-wrap { text-align: center; margin-top: 28px; animation: slideUp 0.5s 0.3s ease both; }
+  .restart-btn {
+    background: transparent;
+    border: 1.5px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px; padding: 12px 28px;
+    border-radius: 30px; cursor: pointer;
+    letter-spacing: 1px; transition: all 0.2s;
+  }
+  .restart-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold-light); }
+
+  /* ── Simulator ─────────────────────────────────────────────── */
+  .sim-wrap {
+    background: var(--cream);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    animation: slideUp 0.4s 0.24s ease both;
+  }
+  .sim-head {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sim-head-icon { font-size: 18px; }
+  .sim-head-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px; font-weight: 600; color: var(--text-main);
+  }
+  .sim-head-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .sim-body { padding: 20px 24px 24px; }
+
+  /* mode tabs */
+  .sim-mode-tabs {
+    display: flex; gap: 6px; margin-bottom: 20px;
+  }
+  .sim-mode-tab {
+    flex: 1; padding: 9px 6px;
+    border-radius: 8px; border: 1.5px solid #DDD8CC;
+    background: var(--white); cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    transition: all 0.2s; text-align: center; line-height: 1.4;
+  }
+  .sim-mode-tab.active {
+    border-color: var(--gold); background: #FDF8EC; color: #7A5A10;
+  }
+
+  /* inputs */
+  .sim-inputs { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+  .sim-field label {
+    display: block; font-size: 11px; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 6px;
+  }
+  .sim-field-row { display: flex; gap: 8px; align-items: center; }
+  .sim-input {
+    flex: 1; padding: 10px 12px;
+    border: 1.5px solid #DDD8CC; border-radius: 8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px; color: var(--text-main);
+    background: var(--white); outline: none;
+    transition: border-color 0.2s;
+  }
+  .sim-input:focus { border-color: var(--gold); }
+  .sim-unit {
+    font-size: 12px; color: var(--text-muted); white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sim-rate-note {
+    font-size: 10.5px; color: var(--gold);
+    margin-top: 4px; display: flex; align-items: center; gap: 4px;
+  }
+
+  /* monthly toggle */
+  .sim-monthly-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sim-toggle {
+    position: relative; width: 38px; height: 22px;
+    flex-shrink: 0;
+  }
+  .sim-toggle input { opacity: 0; width: 0; height: 0; }
+  .sim-slider {
+    position: absolute; inset: 0;
+    background: #DDD8CC; border-radius: 11px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .sim-slider::before {
+    content: ''; position: absolute;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: white; left: 3px; top: 3px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .sim-toggle input:checked + .sim-slider { background: var(--gold); }
+  .sim-toggle input:checked + .sim-slider::before { transform: translateX(16px); }
+  .sim-toggle-label { font-size: 12px; color: var(--text-muted); }
+
+  /* run button */
+  .sim-run-btn {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none; border-radius: 10px; cursor: pointer;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    letter-spacing: 0.5px; transition: opacity 0.2s;
+  }
+  .sim-run-btn:hover { opacity: 0.88; }
+
+  /* result */
+  .sim-result { margin-top: 20px; }
+  .sim-result-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; margin-bottom: 16px;
+  }
+  .sim-result-card {
+    background: var(--white); border-radius: 10px;
+    padding: 12px 8px; text-align: center;
+    border: 1px solid #EAE6DC;
+  }
+  .sim-result-card.highlight {
+    background: linear-gradient(135deg, #FDF3DC, #FFF8EC);
+    border-color: var(--gold);
+  }
+  .sim-result-label { font-size: 10px; color: var(--text-muted); margin-bottom: 5px; letter-spacing: 0.3px; }
+  .sim-result-value { font-size: 15px; font-weight: 700; color: var(--text-main); }
+  .sim-result-value.gold { color: #A07820; }
+  .sim-result-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* chart */
+  .sim-chart-wrap {
+    background: var(--white); border-radius: 10px;
+    border: 1px solid #EAE6DC; padding: 14px 14px 10px;
+    margin-bottom: 12px;
+  }
+  .sim-chart-title {
+    font-size: 10px; color: var(--text-muted);
+    letter-spacing: 1px; margin-bottom: 10px; text-align: center;
+  }
+  .sim-chart { width: 100%; overflow: visible; }
+
+  /* breakdown table */
+  .sim-breakdown {
+    font-size: 11px; color: var(--text-muted);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .sim-breakdown-row {
+    display: flex; justify-content: space-between;
+    padding: 5px 10px; border-radius: 6px;
+    background: #FAF7F0;
+  }
+  .sim-breakdown-row.total {
+    background: #FDF3DC; font-weight: 600;
+    color: var(--text-main); font-size: 12px;
+  }
+
+  /* Daytrade card */
+  .daytrade-section {
+    margin-top: 8px;
+  }
+  .daytrade-toggle-wrap {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .daytrade-toggle-btn {
+    background: transparent;
+    border: 1.5px solid rgba(180,60,60,0.4);
+    color: rgba(255,255,255,0.5);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px; padding: 9px 22px;
+    border-radius: 30px; cursor: pointer;
+    letter-spacing: 0.5px; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .daytrade-toggle-btn:hover {
+    border-color: rgba(201,80,80,0.7);
+    color: rgba(255,180,180,0.8);
+    background: rgba(180,60,60,0.08);
+  }
+  .method-card.daytrade-card {
+    border: 1.5px solid rgba(201,80,80,0.35);
+    background: #FDF5F5;
+    position: relative;
+  }
+  .method-card.daytrade-card::before {
+    background: linear-gradient(90deg, #C94C4C, transparent);
+  }
+  .daytrade-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #C94C4C; color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.5px; margin-left: auto;
+  }
+  .daytrade-warning {
+    background: #FFF0F0;
+    border: 1px solid #F0C0C0;
+    border-left: 3px solid #C94C4C;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px; color: #8A2A2A;
+    line-height: 1.7; margin-bottom: 16px;
+  }
+
+  .disclaimer {
+    font-size: 10px; color: rgba(255,255,255,0.25);
+    text-align: center; margin-top: 32px;
+    line-height: 1.8; padding: 0 8px;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 28px 20px 22px; }
+    .method-body { padding: 16px 18px 18px; }
+    .method-head { padding: 16px 18px 14px; }
+    .study-section { padding-top: 14px; }
+    .method-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Investment Style Diagnostic</div>
+  <h1>あなたに合う<span>投資スタイル</span>診断</h1>
+  <p class="header-sub">8つの質問に答えるだけで、あなたに向いた手法と学習ロードマップがわかります</p>
+</header>
+
+<main id="app"></main>
+
+<script>
+// ─── Questions ─────────────────────────────────────────────────────────────
+const questions = [
+  {
+    id: 'capital',
+    text: '投資に使える元手（リスク資金）はどのくらいですか？',
+    hint: '生活費・緊急資金を除いた、最悪なくなっても生活に支障がない金額のイメージでお答えください。',
+    choices: [
+      { label: '30万円未満', sub: '少額からまず試してみたい', value: 'xs' },
+      { label: '30〜100万円', sub: 'ある程度まとまったお金がある', value: 'small' },
+      { label: '100〜500万円', sub: '本腰を入れて運用していきたい', value: 'mid' },
+      { label: '500万円以上', sub: 'じっくり長期運用できる規模', value: 'large' }
+    ]
+  },
+  {
+    id: 'horizon',
+    text: '投資した資金を使う予定のない期間はどれくらいですか？',
+    hint: '「すぐ引き出せる状態にしておきたい」から「10年以上放置できる」まで、現実的な目線でお答えください。',
+    choices: [
+      { label: '1か月〜数か月', sub: '短期で動かしたい・機動力重視', value: 'very_short' },
+      { label: '半年〜1年程度', sub: 'ある程度の波は乗り越えられる', value: 'short' },
+      { label: '2〜5年', sub: '中期でじっくり育てたい', value: 'mid' },
+      { label: '5年以上', sub: '長期運用で複利を活かしたい', value: 'long' }
+    ]
+  },
+  {
+    id: 'tolerance',
+    text: '保有株が買値から30%下落した場合、あなたはどう動きますか？',
+    hint: '「そうなったら実際どうするか」という直感でお答えください。正解はありません。',
+    choices: [
+      { label: '即座に損切りして次の機会を探す', sub: '損失の拡大を何より避けたい', value: 'cut' },
+      { label: 'ルールに従って一部だけ損切りする', sub: 'リスク管理は大事だが柔軟に対応したい', value: 'partial' },
+      { label: 'しばらく様子を見て判断する', sub: '慌てず状況を見極めてから動く', value: 'wait' },
+      { label: '買い増しのチャンスと捉えて追加購入する', sub: '下落相場でも動じないメンタルがある', value: 'add' }
+    ]
+  },
+  {
+    id: 'time',
+    text: '投資の情報収集・分析に使える時間は1日どのくらいですか？',
+    choices: [
+      { label: '10〜15分程度', sub: '本業が忙しく、手間をかけたくない', value: 'low' },
+      { label: '30分〜1時間', sub: '毎日チェックする習慣は作れる', value: 'mid' },
+      { label: '1〜2時間', sub: '積極的に分析・勉強する時間がある', value: 'high' },
+      { label: '2時間以上', sub: '投資をしっかり学ぶ時間を確保したい', value: 'very_high' }
+    ]
+  },
+  {
+    id: 'skill',
+    text: '財務諸表（決算書）や企業分析についての経験は？',
+    choices: [
+      { label: 'ほぼ読んだことがない', sub: '数字が並んでいると難しく感じる', value: 'none' },
+      { label: '少し読んだことはある', sub: '売上・利益くらいはわかる', value: 'basic' },
+      { label: 'ある程度読める', sub: 'PER・PBR・ROEは知っている', value: 'mid' },
+      { label: 'しっかり読める', sub: 'キャッシュフローや有報まで読み解ける', value: 'high' }
+    ]
+  },
+  {
+    id: 'goal',
+    text: '投資で実現したい目標は？（最も近いもの）',
+    choices: [
+      { label: '毎月の配当・優待で生活を豊かにしたい', sub: 'インカムゲイン重視', value: 'income' },
+      { label: '資産を5年〜10年で大きく増やしたい', sub: 'キャピタルゲイン重視', value: 'growth' },
+      { label: '短期売買でコンスタントに利益を取りたい', sub: 'トレーディング志向', value: 'trade' },
+      { label: 'インフレ対策として長期で資産を守りながら増やしたい', sub: '安定した資産形成', value: 'stable' }
+    ]
+  },
+  {
+    id: 'stress',
+    text: '仕事中や外出中、株価が気になって仕方ない状況は？',
+    hint: 'メンタル管理は投資スタイル選びの重要な要素です。',
+    choices: [
+      { label: 'スマホで頻繁にチェックしてしまいそう', sub: 'ドキドキするくらいが楽しい', value: 'high' },
+      { label: 'ある程度は気になるが、仕事に集中できる', sub: 'バランスよくやりたい', value: 'mid' },
+      { label: 'なるべく気にしたくない。通知もオフにしたい', sub: '精神的な安定を重視する', value: 'low' },
+      { label: '完全に放置できる。むしろ見ない方が良い', sub: '相場から距離を置くスタイルが向いている', value: 'none' }
+    ]
+  },
+  {
+    id: 'interest',
+    text: '投資のどんな側面に一番ワクワクしますか？',
+    choices: [
+      { label: 'チャートや値動きのパターンを読み解くこと', sub: 'テクニカル分析が好き・向いていそう', value: 'chart' },
+      { label: '企業の事業や将来性を深堀りすること', sub: 'ファンダメンタルズ分析が好き', value: 'fundamental' },
+      { label: '配当金や株主優待を積み上げていくこと', sub: '着実なインカムゲインが魅力', value: 'dividend' },
+      { label: '市場全体の成長に乗って長期で資産を増やすこと', sub: '個別株より市場平均に乗りたい', value: 'index' }
+    ]
+  }
+];
+
+// ─── Methods data ───────────────────────────────────────────────────────────
+const methods = {
+  swing: {
+    name: 'スウィングトレード',
+    tag: '数日〜数週間保有 | テクニカル分析メイン',
+    desc: 'チャートのトレンドやパターンを読み、数日〜数週間の値動きで利益を狙う手法。デイトレードより時間的余裕があり、会社員でも取り組みやすい。損切りルールの徹底がカギです。',
+    risk: 4,
+    stats: [
+      { label: '難易度', value: '★★★☆☆' },
+      { label: 'リスク', value: 'risk' },
+      { label: '必要時間', value: '30分〜1時間/日' },
+      { label: '向く元手', value: '30万円〜' }
+    ],
+    failures: [
+      { title: '損切りができずに塩漬け', desc: '「もう少し待てば戻る」と損切りを先送りにして、小さな損が大きな損に膨らむ。<strong>入る前に損切りラインを決め、必ず守る</strong>ことが鉄則。' },
+      { title: 'ルールなしの衝動売買', desc: 'SNSや掲示板の情報で「勢い」だけで飛び乗り、エントリー根拠のない売買を繰り返す。<strong>チャート上の根拠がないトレードはしない</strong>と決める。' },
+      { title: '連敗後の取り返し思考', desc: '負けが続くと「取り返そう」とポジションを大きくしてさらに大きく負ける「ドカン損」が起きやすい。<strong>ロット（取引量）は一定を保つ</strong>。' }
+    ],
+    points: [
+      'ローソク足・移動平均線・出来高など基本のテクニカル指標を習得することが第一歩',
+      '損切りラインを事前に決めてから注文を入れ、感情に流されず守り切ることが最重要',
+      '1銘柄集中は危険。3〜5銘柄に分散し、1銘柄あたりのリスクを限定する'
+    ],
+    books: [
+      { emoji: '📈', title: 'ズバリわかる！株のチャート入門', author: '石井勝利 著', note: '移動平均線・ローソク足など基礎チャート分析を図解でわかりやすく解説。最初の1冊に最適。' },
+      { emoji: '📊', title: 'オニールの成長株発掘法', author: 'W・J・オニール 著', note: '米国の伝説的トレーダーが体系化したCANSLIM理論。成長株×チャートの黄金パターンが学べる名著。' },
+      { emoji: '📉', title: '投資で利益を出している人たちが大事にしている45の教え', author: 'ジャック・D・シュワッガー 著', note: 'トップトレーダーたちのメンタル・規律・リスク管理が凝縮された必読書。' }
+    ],
+    youtubers: [
+      { icon: '小', name: '小次郎講師チャンネル', focus: 'テクニカル分析の基礎', note: 'RSI・ボリンジャーバンドなどチャート分析の基礎を体系的に解説。初心者にも丁寧でわかりやすい。' },
+      { icon: 'ダ', name: 'ダン高橋 Dan Takahashi', focus: 'グローバル市場分析・テクニカル', note: 'ウォール街出身。テクニカル×ファンダメンタルズで市場を分析。具体的な売買戦略も解説。' }
+    ],
+    investors: [
+      { icon: '🏆', name: 'マーク・ミネルヴィニ', title: '米国株トレーディングチャンピオン', note: '全米投資コンテストで優勝した伝説のモメンタム投資家。「成長株投資の神」でその手法を公開。' },
+      { icon: '📐', name: 'W・J・オニール', title: 'CANSLIM理論の創始者', note: 'チャートと成長株分析を組み合わせたCANSLIMは、スウィングトレードの世界基準の教科書。' }
+    ]
+  },
+  value: {
+    name: 'バリュー投資',
+    tag: '割安株を長期保有 | ファンダメンタルズ分析メイン',
+    desc: '企業の本質的な価値を分析し、市場に過小評価されている銘柄を買って長期保有する手法。相場に張り付く必要がなく、下落相場でも「バーゲンセール」と捉えられる精神的なタフさが強みになります。',
+    risk: 2,
+    stats: [
+      { label: '難易度', value: '★★★★☆' },
+      { label: 'リスク', value: 'risk' },
+      { label: '必要時間', value: '週末のみでも可' },
+      { label: '向く元手', value: '100万円〜' }
+    ],
+    failures: [
+      { title: '割安の罠（バリュートラップ）', desc: 'PERが低いだけで買ったら、実は業績が長期低迷する「負け犬銘柄」だったというパターン。<strong>財務だけでなく事業の将来性と競合優位性も必ず確認する</strong>。' },
+      { title: '含み損に耐えられず狼狽売り', desc: '株価が下がると「やっぱり間違いだったか」と確信が揺らいで売ってしまう。<strong>業績が崩れていない限り保有継続の根拠を書き出しておく</strong>と心が安定する。' },
+      { title: '集中投資しすぎる', desc: '「絶対に割安」と確信して1銘柄に資金を集中させ、想定外の悪材料で大きなダメージを受ける。<strong>どんなに自信があっても1銘柄上限20〜25%</strong>を守る。' }
+    ],
+    points: [
+      'PER・PBR・ROE・自己資本比率など財務指標で割安度を定量的に判断する習慣をつける',
+      '業績が崩れていない株価下落はむしろチャンス。含み損に動じない長期目線が必要',
+      '成果が出るまで1〜3年の時間がかかることを前提に、焦らず保有し続ける忍耐力がカギ'
+    ],
+    books: [
+      { emoji: '📚', title: '賢明なる投資家', author: 'ベンジャミン・グレアム 著', note: 'バフェットが師と仰ぐバリュー投資の最高傑作。「割安株の見つけ方」「安全域の概念」など投資の哲学が詰まった永遠のバイブル。' },
+      { emoji: '💰', title: 'バフェットの銘柄選択術', author: 'メアリー・バフェット 著', note: 'ウォーレン・バフェットの投資手法を分析した実践書。ROEや利益率の読み方が具体的に学べる。' },
+      { emoji: '🏢', title: '会社四季報の使い方', author: '東洋経済新報社 編', note: '日本株バリュー投資に欠かせない四季報の読み方・活用法を網羅。銘柄発掘の基本ツールとして必携。' }
+    ],
+    youtubers: [
+      { icon: 'つ', name: 'つばめ投資顧問', focus: 'バリュー株・長期投資哲学', note: 'バリュー投資を通じた資産形成をサポート。上場企業の業績分析や投資哲学を丁寧に解説。' },
+      { icon: '買', name: '株の買い時を考えるチャンネル', focus: '個別株分析・ファンダメンタルズ', note: '決算情報と業績トレンドを軸にした個別株分析が特徴。中長期投資に参考になる銘柄研究動画が豊富。' }
+    ],
+    investors: [
+      { icon: '👑', name: 'ウォーレン・バフェット', title: 'オマハの賢人 / バークシャー・ハサウェイCEO', note: '世界で最も有名なバリュー投資家。「素晴らしい企業を公正な価格で買え」という長期投資哲学は今も世界の指針。' },
+      { icon: '🎯', name: 'ベンジャミン・グレアム', title: 'バリュー投資の父', note: 'バフェットの師。「安全域」という概念を生み出し、感情を排除した定量的投資手法のパイオニア。' }
+    ]
+  },
+  dividend: {
+    name: '高配当・優待株投資',
+    tag: '配当収入を積み上げる | インカムゲイン重視',
+    desc: '配当利回りが高い銘柄や魅力的な株主優待のある銘柄を保有し、配当金や優待品を積み上げていく手法。株価の上下より「もらった配当の累計額」を楽しめる方に向いています。新NISAの活用と相性抜群。',
+    risk: 2,
+    stats: [
+      { label: '難易度', value: '★★☆☆☆' },
+      { label: 'リスク', value: 'risk' },
+      { label: '必要時間', value: '保有中は少ない' },
+      { label: '向く元手', value: '50万円〜' }
+    ],
+    failures: [
+      { title: '高利回りだけで飛びつく', desc: '利回り7〜8%以上の銘柄を「お得」と思って買ったら業績悪化で減配→株価暴落のダブルパンチを食らう。<strong>配当性向・連続増配年数・営業CFで持続性を必ず確認する</strong>。' },
+      { title: '分散が甘く特定業種に偏る', desc: '銀行・通信・商社などに偏り、景気後退局面でまとめてダメージを受ける。<strong>業種・セクターを意識して10銘柄以上に分散する</strong>のが基本。' },
+      { title: '含み損の株価低下を無視する', desc: '「配当さえもらえればいい」と株価の下落を放置し、配当金より大きな評価損を抱える。<strong>業績が根本から崩れた場合は配当目的でも撤退を検討する</strong>。' }
+    ],
+    points: [
+      '配当利回り3〜5%台を目安に、業績が安定した大型・老舗銘柄を中心に選ぶ',
+      '減配リスクに備え、業種・地域を分散させて10銘柄以上保有するのが基本',
+      '新NISAの成長投資枠を使えば配当を非課税で受け取れるため積極的に活用したい'
+    ],
+    books: [
+      { emoji: '💎', title: '高配当株投資 配当だけで年間240万円', author: '配当太郎 著', note: '新NISAを活用した高配当株投資法の決定版。増配銘柄中心の実践的な戦略が具体的に学べる。' },
+      { emoji: '🍀', title: '半オートモードで月に23.5万円が入ってくる「超配当」株投資', author: '長期株式投資 著', note: '元消防士が資産8億円を築いた高配当株投資法。銘柄選びの基準と心構えがわかりやすく解説。' },
+      { emoji: '📖', title: '株主優待＋高配当株 完全ガイド', author: '桐谷広人 ほか 著', note: '日本一有名な優待投資家・桐谷広人氏をはじめベテラン投資家のリアルな投資術が学べる実践書。' }
+    ],
+    youtubers: [
+      { icon: '両', name: '両学長 リベラルアーツ大学', focus: '高配当株・インデックス・お金の基礎', note: '投資系YouTube No.1の人気チャンネル。高配当株×インデックスの具体的な銘柄紹介が豊富で初心者にも親切。' },
+      { icon: 'バ', name: '投資家バク', focus: '高配当株・増配株に特化', note: '高配当株の具体的な銘柄分析が豊富。「負ける原因の解消」に焦点を当てた実践的な内容が人気。' }
+    ],
+    investors: [
+      { icon: '🌸', name: '桐谷広人', title: '日本一有名な株主優待投資家', note: '優待生活を実践する元将棋棋士。「株主優待でほぼ生活費をまかなう」スタイルを体現している人物。' },
+      { icon: '💼', name: 'バフェット太郎', title: '米国高配当株投資家・著者', note: '米国連続増配株への均等分散投資を提唱。「バカでも稼げる米国株」は高配当投資入門の定番書。' }
+    ]
+  },
+  growth: {
+    name: 'グロース（成長株）投資',
+    tag: '急成長企業を長期保有 | 将来価値に投資',
+    desc: '売上・利益が急拡大中の企業に投資し、株価の大きなキャピタルゲインを狙う手法。バリュー株に比べてPERが高く見えることが多いが、成長が続けば株価は数倍〜数十倍になりうる。高ボラティリティに耐えるメンタルが必要です。',
+    risk: 5,
+    stats: [
+      { label: '難易度', value: '★★★★☆' },
+      { label: 'リスク', value: 'risk' },
+      { label: '必要時間', value: '週1〜2時間程度' },
+      { label: '向く元手', value: '50万円〜' }
+    ],
+    failures: [
+      { title: '成長ストーリーへの過信', desc: '「この会社は絶対に伸びる」と信じ込み、決算悪化のサインが出ても売れない。<strong>四半期ごとに売上成長率・ガイダンスを点検し、シナリオ崩れを即認識する</strong>習慣が必須。' },
+      { title: 'ハイPERを許容しすぎる', desc: '「成長株はPERが高くて当然」と金利上昇局面でも高バリュエーション株を持ち続けて急落に巻き込まれる。<strong>マクロ環境（金利）の変化でグロース株全体が売られるリスクを常に意識する</strong>。' },
+      { title: 'ポジションサイズが大きすぎる', desc: '確信度が高い銘柄に資金を集中させ、-50%超の下落で資産の大部分を失う。<strong>1銘柄最大でも資産の15〜20%を上限とし、分割でエントリーする</strong>。' }
+    ],
+    points: [
+      '売上成長率・営業利益率・TAM（市場規模）の拡大性を重点的に分析する',
+      '50%超の下落も普通にある。ポジションを分割して「最大損失」を事前に計算しておく',
+      '四半期決算ごとに成長シナリオが崩れていないか確認し、崩れたら迷わず撤退する'
+    ],
+    books: [
+      { emoji: '🚀', title: '株式投資で普通でない利益を得る', author: 'フィリップ・フィッシャー 著', note: '「グロース投資の父」による不朽の名著。15のポイントで最高の成長株を見抜く手法は現代でも通用する。' },
+      { emoji: '🔍', title: 'ピーター・リンチの株式投資の法則', author: 'ピーター・リンチ 著', note: '全米No.1ファンドマネジャーが「身近な企業」から10倍株を見つける手法を紹介。成長株投資の入門に最適。' },
+      { emoji: '💡', title: '勝つ投資 負けない投資', author: '片山晃・小松原周 著', note: '65万円を250億円にした個人投資家・片山晃（五月）氏の成長株発掘術が詳しく解説されている一冊。' }
+    ],
+    youtubers: [
+      { icon: 'バ', name: 'バフェット太郎の投資チャンネル', focus: '米国株・グロース・経済分析', note: 'ウォール街的視点で米国市場とグロース株を分析。経済ニュースの独自解釈が参考になる。' },
+      { icon: 'ダ', name: 'ダン高橋 Dan Takahashi', focus: 'グローバル成長株・市場分析', note: '米国・日本を横断したグロース株分析が充実。テクニカル×ファンダメンタルズの総合分析が学べる。' }
+    ],
+    investors: [
+      { icon: '🔭', name: 'ピーター・リンチ', title: 'フィデリティ・マゼランファンド元マネジャー', note: '13年で年率29%のリターンを達成した伝説的ファンドマネジャー。「テンバガー（10倍株）」という言葉を広めた。' },
+      { icon: '🌱', name: 'フィリップ・フィッシャー', title: 'グロース投資の父', note: 'バフェットがバリュー投資に加えてグロース投資を学んだ師。「優れた企業を高値でも買え」という思想の源流。' }
+    ]
+  },
+  index: {
+    name: 'インデックス×個別株ハイブリッド',
+    tag: 'コアはインデックス・サテライトで個別株',
+    desc: '投資資金の7〜8割をインデックスファンド（S&P500・全世界株など）に積立て、残り2〜3割で個別株に挑戦するスタイル。安定リターンを確保しながら個別株の醍醐味も味わえる、バランス型の王道です。',
+    risk: 2,
+    stats: [
+      { label: '難易度', value: '★★☆☆☆' },
+      { label: 'リスク', value: 'risk' },
+      { label: '必要時間', value: '少ない（自動積立）' },
+      { label: '向く元手', value: '少額からOK' }
+    ],
+    failures: [
+      { title: 'サテライト部分が暴走する', desc: '最初は「2〜3割だけ個別株」のつもりが、利益が出るたびに比率を増やし気づけばほぼ個別株になっている。<strong>半年に1回コア比率を確認しリバランスする</strong>。' },
+      { title: '相場暴落時にインデックスを売る', desc: '-30%の下落局面で「今が底か」と怖くなって売ってしまい、その後の回復に乗れない。<strong>自動積立を止めない・売らないを事前にルール化する</strong>。' },
+      { title: 'コスト意識が低い', desc: '信託報酬が高い商品を選び続け、30年で100万円以上の差が生まれる。<strong>インデックス部分はeMAXIS Slimシリーズなど信託報酬0.1%台の商品を選ぶ</strong>。' }
+    ],
+    points: [
+      'コア部分は積立NISA・iDeCoを最大限活用し、eMAXIS Slim全世界株などに毎月自動積立を設定',
+      'サテライトは1〜3銘柄程度に絞り、業種・地域を分散させて集中リスクを避ける',
+      '個別株に損失が出てもコアが下支えするため、心理的に安定しやすく長続きしやすい'
+    ],
+    books: [
+      { emoji: '🌍', title: 'オルカン思考', author: 'オルカンの生みの親 著', note: 'eMAXIS Slim全世界株（オルカン）の設計思想を語った一冊。インデックス投資の本質が凝縮されている。' },
+      { emoji: '💴', title: '本当の自由を手に入れるお金の大学', author: '両学長 著', note: '「貯める・稼ぐ・増やす・守る・使う」の5つの力を体系化。インデックス投資の考え方もわかりやすく解説。' },
+      { emoji: '📘', title: '敗者のゲーム', author: 'チャールズ・エリス 著', note: '「アクティブ運用より市場平均に乗ることが合理的」という主張を丁寧に論証した、インデックス投資のバイブル。' }
+    ],
+    youtubers: [
+      { icon: '両', name: '両学長 リベラルアーツ大学', focus: 'インデックス・高配当・お金全般', note: '投資系YouTube最多登録者数。インデックス積立とNISA活用の具体的な解説が充実。初心者の出発点として最適。' },
+      { icon: '節', name: '節約オタクふゆこ', focus: '新NISA・インデックス・資産形成', note: '女性目線でわかりやすく資産形成を解説。新NISA・インデックス投資の始め方を丁寧に紹介。登録者50万人超。' }
+    ],
+    investors: [
+      { icon: '📊', name: 'ジョン・ボーグル', title: 'バンガード創設者・インデックス投資の父', note: '世界初のインデックスファンドを生み出した人物。「低コスト・分散投資・長期保有」の原則を提唱した伝説。' },
+      { icon: '🧮', name: 'バートン・マルキール', title: '「ウォール街のランダム・ウォーカー」著者', note: '「市場を長期的に上回り続けることは不可能」とデータで証明し、インデックス投資の普及に貢献した経済学者。' }
+    ]
+  },
+  position: {
+    name: 'ポジショントレード（中長期テクニカル）',
+    tag: '数か月〜1年保有 | 週足・月足のトレンド狙い',
+    desc: '週足・月足チャートのトレンドを読み、数か月〜1年程度で大きなトレンドをとる手法。スウィングより保有期間が長く、毎日チャートに張り付く必要が少ないため、サラリーマン投資家にも実践しやすいです。',
+    risk: 3,
+    stats: [
+      { label: '難易度', value: '★★★☆☆' },
+      { label: 'リスク', value: 'risk' },
+      { label: '必要時間', value: '週末1時間程度' },
+      { label: '向く元手', value: '100万円〜' }
+    ],
+    failures: [
+      { title: 'トレンド転換の見極めが遅れる', desc: '週足レベルでトレンドが崩れているのに「まだ大丈夫」と保有し続けて含み益を大きく削る。<strong>週足の長期移動平均線を割り込んだら撤退ルールを事前に決めておく</strong>。' },
+      { title: '決算またぎのギャップダウン', desc: '保有中に業績悪化決算が出て翌日に-15〜20%の窓空け下落を食らう。<strong>決算発表日の前にポジションを半減させるか、オプションでヘッジを検討する</strong>。' },
+      { title: '証拠金・信用レバレッジの使いすぎ', desc: '中長期だから大丈夫と信用取引でレバレッジをかけすぎ、一時的な急落で追証が発生する。<strong>レバレッジは最大2倍まで、含み損が証拠金の20%に達したらロット削減する</strong>。' }
+    ],
+    points: [
+      '週足の13週・26週移動平均線とトレンドラインを主な売買根拠にする',
+      '上昇トレンド中は保有継続、トレンド崩れの確認で撤退するシンプルなルールを守る',
+      '決算またぎの急落リスクに備え、ポジションサイズを分割して管理する習慣をつける'
+    ],
+    books: [
+      { emoji: '📉', title: '先物市場のテクニカル分析', author: 'ジョン・J・マーフィー 著', note: 'テクニカル分析の教科書として世界中で読まれている定番書。中長期のトレンド分析手法が網羅されている。' },
+      { emoji: '📈', title: 'トレンドフォロー戦略の理論と実践', author: 'マイケル・コベル 著', note: 'トレンドに乗り、損切りを徹底するシステム投資の思想を解説。ポジショントレードの哲学的基盤になる一冊。' },
+      { emoji: '🎯', title: '生き残りのディーリング', author: '矢口新 著', note: '元ディーラーが語るトレードの本質と相場心理。中長期で相場に向き合う際の心構えが凝縮されている。' }
+    ],
+    youtubers: [
+      { icon: '小', name: '小次郎講師チャンネル', focus: 'チャート・移動平均線の基礎', note: '移動平均線の使い方を体系的に解説。週足・月足を使ったトレンド判断の基礎が学べる。' },
+      { icon: 'ス', name: 'stockvoice（ストックボイス）', focus: '市場解説・テクニカル・ニュース', note: '毎日の相場動向とテクニカル分析を解説。中長期の相場環境把握に役立つ情報が豊富。' }
+    ],
+    investors: [
+      { icon: '🐢', name: 'エド・セイコータ', title: 'タートルズを育てたトレンドフォロー投資家', note: '「相場はトレンドに乗ること、損切りを徹底すること」を実践で証明した伝説的トレーダー。' },
+      { icon: '🏔️', name: 'リチャード・デニス', title: 'コモディティトレーダー・タートルズの父', note: 'トレードは教えられると証明した「タートルズ実験」で有名。ルール通りのトレンドフォローの重要性を体現。' }
+    ]
+  }
+};
+
+const daytrade = {
+  name: 'デイトレード',
+  tag: '当日中に決済 | 超短期売買',
+  desc: '株や先物・FXなどを1日のうちに売買し、当日中にすべてのポジションを決済する手法。オーバーナイトリスク（翌日の急変）を持ち越さないのが特徴ですが、取引時間中は常に相場に集中する必要があり、スキル・メンタル・資金管理すべてに高い水準が求められます。',
+  risk: 5,
+  warning: '⚠️ この手法は上級者向けです。個人投資家の約7〜9割が損失を出すというデータもあります。まず他のスタイルで基礎を身につけてから検討することを強くおすすめします。',
+  stats: [
+    { label: '難易度', value: '★★★★★' },
+    { label: 'リスク', value: 'risk' },
+    { label: '必要時間', value: '取引時間中フル' },
+    { label: '向く元手', value: '300万円〜' }
+  ],
+  failures: [
+    { title: '「すぐ取り返そう」の連鎖', desc: '損失が出るとその日のうちに取り返そうと無謀なトレードを重ね、雪だるま式に損が膨らむ。<strong>1日の損失上限を決めて、達したら即撤退するルールを厳守する</strong>。' },
+    { title: 'チャンスに見えるすべてに飛びつく', desc: '値動きのある銘柄を次々と乗り換え、手数料と小さな損の積み重ねで口座が削れていく。<strong>1〜2銘柄に絞り、勝ちパターンが確立するまで同じ手法を繰り返す</strong>。' },
+    { title: '睡眠・生活リズムの乱れ', desc: '前夜に海外市場を追い、朝から夕方まで画面に張り付く生活が続き、判断力が落ちてパフォーマンスが低下する。<strong>トレードは仕事と割り切り、就業時間と休憩を厳格に決める</strong>。' }
+  ],
+  points: [
+    '最低でも半年〜1年は少額（10〜30万円）で練習し、自分の勝ちパターンを確立してから資金を増やす',
+    '取引ツール・板読み・歩み値の見方など、スウィングとは別のスキルセットの習得が必要',
+    '専業でない場合（会社員・主婦など）は時間的に非常に難しく、まず他のスタイルを検討すべき'
+  ],
+  books: [
+    { emoji: '📊', title: 'デイトレード', author: 'オリバー・ベレス、グレッグ・カプラ 著', note: 'デイトレードの教科書として世界中で読まれている定番書。心理・規律・戦略が体系的にまとまっている。' },
+    { emoji: '🧠', title: 'ゾーン 最終章', author: 'マーク・ダグラス 著', note: '超短期売買で最も重要なメンタル管理の決定版。「勝つトレーダーの思考回路」を深く掘り下げた名著。' },
+    { emoji: '📉', title: '魔術師たちの心理学', author: 'マーク・ダグラス 著', note: 'なぜトレーダーは同じ失敗を繰り返すのかを心理学的に解析。損切りができない人・ルールを守れない人に刺さる一冊。' }
+  ],
+  youtubers: [
+    { icon: 'は', name: 'はじめの一歩【株式投資】', focus: 'デイトレ・スキャルピング入門', note: '初心者向けにデイトレードの基本的な考え方や板読みの入門を解説。まず「どんな世界か」を知るのに最適。' },
+    { icon: 'ト', name: 'トレードチャンネル（ゆずたろう）', focus: 'デイトレ実践・メンタル管理', note: '実際のトレード実況や振り返りを公開。リアルな損益も見せており、デイトレの現実感がわかるチャンネル。' }
+  ],
+  investors: [
+    { icon: '⚡', name: 'ポール・チューダー・ジョーンズ', title: '伝説のデイ・短期トレーダー', note: '1987年のブラックマンデーで500%超のリターンを上げた伝説のトレーダー。「負けを最小化する」哲学で知られる。' },
+    { icon: '🎯', name: 'ジェシー・リバモア', title: '20世紀最大の投機家', note: '少年時代から相場師として活躍した伝説の人物。「株式投機は最も魅力的な事業だが、最も危険でもある」という言葉を残した。' }
+  ]
+};
+
+// ─── Scoring ────────────────────────────────────────────────────────────────
+function calcResults(ans) {
+  const s = { swing: 0, value: 0, dividend: 0, growth: 0, index: 0, position: 0 };
+  const { capital, horizon, tolerance, time, skill, goal, stress, interest } = ans;
+
+  // Capital
+  if (capital === 'xs')    { s.index += 4; s.dividend += 1; }
+  if (capital === 'small') { s.swing += 2; s.index += 2; s.growth += 2; s.dividend += 1; }
+  if (capital === 'mid')   { s.value += 2; s.position += 3; s.dividend += 2; s.growth += 2; }
+  if (capital === 'large') { s.value += 4; s.dividend += 3; s.position += 2; }
+
+  // Horizon
+  if (horizon === 'very_short') { s.swing += 4; s.position += 1; }
+  if (horizon === 'short')      { s.swing += 2; s.position += 3; }
+  if (horizon === 'mid')        { s.position += 3; s.growth += 3; s.value += 2; }
+  if (horizon === 'long')       { s.value += 3; s.dividend += 4; s.growth += 2; s.index += 4; }
+
+  // Tolerance
+  if (tolerance === 'cut')     { s.swing += 3; s.position += 1; }
+  if (tolerance === 'partial') { s.position += 3; s.swing += 1; s.index += 1; }
+  if (tolerance === 'wait')    { s.position += 2; s.growth += 2; s.value += 2; }
+  if (tolerance === 'add')     { s.value += 4; s.dividend += 3; s.growth += 2; }
+
+  // Time
+  if (time === 'low')       { s.dividend += 4; s.index += 4; s.value += 1; }
+  if (time === 'mid')       { s.position += 3; s.dividend += 2; s.index += 2; s.growth += 1; }
+  if (time === 'high')      { s.swing += 2; s.value += 3; s.growth += 3; s.position += 1; }
+  if (time === 'very_high') { s.swing += 3; s.value += 3; s.growth += 4; }
+
+  // Skill
+  if (skill === 'none')  { s.index += 4; s.dividend += 3; }
+  if (skill === 'basic') { s.index += 3; s.dividend += 2; s.swing += 1; }
+  if (skill === 'mid')   { s.value += 3; s.growth += 2; s.position += 2; s.swing += 1; }
+  if (skill === 'high')  { s.value += 4; s.growth += 3; s.swing += 2; }
+
+  // Goal
+  if (goal === 'income')  { s.dividend += 5; s.index += 2; }
+  if (goal === 'growth')  { s.growth += 5; s.value += 2; }
+  if (goal === 'trade')   { s.swing += 4; s.position += 3; }
+  if (goal === 'stable')  { s.index += 5; s.dividend += 2; }
+
+  // Stress
+  if (stress === 'high') { s.swing += 3; s.position += 1; }
+  if (stress === 'mid')  { s.position += 3; s.swing += 1; s.growth += 1; }
+  if (stress === 'low')  { s.value += 3; s.dividend += 2; s.index += 2; }
+  if (stress === 'none') { s.index += 4; s.dividend += 3; }
+
+  // Interest
+  if (interest === 'chart')       { s.swing += 3; s.position += 4; }
+  if (interest === 'fundamental') { s.value += 4; s.growth += 3; }
+  if (interest === 'dividend')    { s.dividend += 5; s.index += 1; }
+  if (interest === 'index')       { s.index += 5; s.dividend += 1; }
+
+  return Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>k);
+}
+
+// ─── State ──────────────────────────────────────────────────────────────────
+let currentQ = 0;
+const answers = {};
+const history = [];
+const app = document.getElementById('app');
+
+// ─── Tab state ──────────────────────────────────────────────────────────────
+const activeTabs = {};
+
+function toggleDaytrade() {
+  const card = document.getElementById('daytrade-card');
+  if (!card) return;
+  const isHidden = card.style.display === 'none';
+  card.style.display = isHidden ? 'block' : 'none';
+  if (isHidden) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderDaytradeCard() {
+  const m = daytrade;
+  const key = 'daytrade';
+  return `
+  <div class="method-card daytrade-card">
+    <div class="method-head">
+      <div class="method-rank" style="background:linear-gradient(135deg,#C94C4C,#E07070);color:white;font-size:15px;">⚡</div>
+      <div>
+        <div class="method-name">${m.name}</div>
+        <div class="method-tag">${m.tag}</div>
+      </div>
+      <div class="daytrade-badge">⚠️ 上級者向け</div>
+    </div>
+    <div class="method-body">
+      <div class="daytrade-warning">${m.warning}</div>
+      <div class="method-desc">${m.desc}</div>
+      <div class="method-stats">
+        ${m.stats.map(st => `
+          <div class="stat-box">
+            <div class="stat-label">${st.label}</div>
+            ${st.value === 'risk' ? `
+              <div class="risk-dots">
+                ${[1,2,3,4,5].map(i => `<div class="risk-dot ${i <= m.risk ? 'on-'+m.risk : ''}"></div>`).join('')}
+              </div>
+            ` : `<div class="stat-value">${st.value}</div>`}
+          </div>
+        `).join('')}
+      </div>
+      <div class="failure-section">
+        <button class="failure-toggle" onclick="toggleFailure('${key}')">
+          <div class="failure-toggle-left">
+            <span class="failure-toggle-icon">⚠️</span>
+            <span class="failure-toggle-label">よくある失敗パターン</span>
+          </div>
+          <span class="failure-chevron" id="chevron-${key}">▼</span>
+        </button>
+        <div class="failure-body" id="failure-${key}">
+          <div class="failure-list">
+            ${m.failures.map((f, i) => `
+              <div class="failure-item">
+                <div class="failure-num">${i+1}</div>
+                <div class="failure-text"><strong>${f.title}</strong><br>${f.desc}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="method-points">
+        ${m.points.map(p => `<div class="point"><span class="point-icon">◆</span>${p}</div>`).join('')}
+      </div>
+      <div class="study-section">
+        <div class="study-title">学習リソース</div>
+        <div class="study-tabs">
+          <button class="study-tab active" id="tab-${key}-books" onclick="switchTab('${key}','books')">📚 おすすめ本</button>
+          <button class="study-tab" id="tab-${key}-youtubers" onclick="switchTab('${key}','youtubers')">▶ YouTuber</button>
+          <button class="study-tab" id="tab-${key}-investors" onclick="switchTab('${key}','investors')">🏆 著名投資家</button>
+        </div>
+        <div class="study-panel active" id="panel-${key}-books">
+          <div class="book-list">
+            ${m.books.map(b => `
+              <div class="book-item">
+                <div class="book-emoji">${b.emoji}</div>
+                <div>
+                  <div class="book-title">${b.title}</div>
+                  <div class="book-author">${b.author}</div>
+                  <div class="book-note">${b.note}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="study-panel" id="panel-${key}-youtubers">
+          <div class="yt-list">
+            ${m.youtubers.map(y => `
+              <div class="yt-item">
+                <div class="yt-icon">${y.icon}</div>
+                <div>
+                  <div class="yt-name">${y.name}</div>
+                  <div class="yt-focus">${y.focus}</div>
+                  <div class="yt-note">${y.note}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="study-panel" id="panel-${key}-investors">
+          <div class="inv-list">
+            ${m.investors.map(inv => `
+              <div class="inv-item">
+                <div class="inv-avatar">${inv.icon}</div>
+                <div>
+                  <div class="inv-name">${inv.name}</div>
+                  <div class="inv-title">${inv.title}</div>
+                  <div class="inv-note">${inv.note}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleFailure(key) {
+  const body = document.getElementById(`failure-${key}`);
+  const chevron = document.getElementById(`chevron-${key}`);
+  if (!body) return;
+  const isOpen = body.classList.toggle('open');
+  chevron.classList.toggle('open', isOpen);
+}
+
+function switchTab(methodKey, tab) {
+  activeTabs[methodKey] = tab;
+  ['books','youtubers','investors'].forEach(t => {
+    const el = document.getElementById(`tab-${methodKey}-${t}`);
+    const panel = document.getElementById(`panel-${methodKey}-${t}`);
+    if (el && panel) {
+      el.classList.toggle('active', t === tab);
+      panel.classList.toggle('active', t === tab);
+    }
+  });
+}
+
+// ─── Render Question ────────────────────────────────────────────────────────
+function renderQuestion() {
+  const q = questions[currentQ];
+  const progress = (currentQ / questions.length) * 100;
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="progress-label">Q${currentQ + 1} / ${questions.length}</div>
+    </div>
+    <div class="card">
+      <div class="q-number">Question ${currentQ + 1}</div>
+      <div class="q-text">${q.text}</div>
+      ${q.hint ? `<div class="q-hint">${q.hint}</div>` : ''}
+      <div class="choices">
+        ${q.choices.map((c, i) => `
+          <button class="choice-btn" onclick="choose('${c.value}')">
+            <div class="choice-icon">${String.fromCharCode(65+i)}</div>
+            <div>
+              <div class="choice-main">${c.label}</div>
+              ${c.sub ? `<div class="choice-sub">${c.sub}</div>` : ''}
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    ${currentQ > 0 ? `<button class="back-btn" onclick="goBack()">← 前の質問に戻る</button>` : ''}
+  `;
+}
+
+// ─── Render Result ──────────────────────────────────────────────────────────
+function renderResult() {
+  const topKeys = calcResults(answers);
+  // init tabs
+  topKeys.forEach(k => { activeTabs[k] = 'books'; });
+
+  app.innerHTML = `
+    <div class="result-header">
+      <div class="result-badge">診断完了</div>
+      <div class="result-title">あなたに向いている投資スタイルは<br>こちらです</div>
+      <div class="result-subtitle">回答内容をもとに相性の高い順にご紹介します</div>
+    </div>
+    ${topKeys.map((key, idx) => {
+      const rank = idx + 1;
+      const m = methods[key];
+      return `
+      <div class="method-card">
+        <div class="method-head">
+          <div class="method-rank rank-${rank}">${rank}</div>
+          <div>
+            <div class="method-name">${m.name}</div>
+            <div class="method-tag">${m.tag}</div>
+          </div>
+          ${rank === 1 ? '<div class="method-best"><span class="best-pill">⭐ 最もおすすめ</span></div>' : ''}
+        </div>
+        <div class="method-body">
+          <div class="method-desc">${m.desc}</div>
+          <div class="method-stats">
+            ${m.stats.map(st => `
+              <div class="stat-box">
+                <div class="stat-label">${st.label}</div>
+                ${st.value === 'risk' ? `
+                  <div class="risk-dots">
+                    ${[1,2,3,4,5].map(i => `<div class="risk-dot ${i <= m.risk ? 'on-'+m.risk : ''}"></div>`).join('')}
+                  </div>
+                ` : `<div class="stat-value">${st.value}</div>`}
+              </div>
+            `).join('')}
+          </div>
+          <div class="failure-section">
+            <button class="failure-toggle" onclick="toggleFailure('${key}')">
+              <div class="failure-toggle-left">
+                <span class="failure-toggle-icon">⚠️</span>
+                <span class="failure-toggle-label">よくある失敗パターン</span>
+              </div>
+              <span class="failure-chevron" id="chevron-${key}">▼</span>
+            </button>
+            <div class="failure-body" id="failure-${key}">
+              <div class="failure-list">
+                ${m.failures.map((f, i) => `
+                  <div class="failure-item">
+                    <div class="failure-num">${i+1}</div>
+                    <div class="failure-text"><strong>${f.title}</strong><br>${f.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="method-points">
+            ${m.points.map(p => `<div class="point"><span class="point-icon">◆</span>${p}</div>`).join('')}
+          </div>
+
+          <div class="study-section">
+            <div class="study-title">学習リソース</div>
+            <div class="study-tabs">
+              <button class="study-tab active" id="tab-${key}-books" onclick="switchTab('${key}','books')">📚 おすすめ本</button>
+              <button class="study-tab" id="tab-${key}-youtubers" onclick="switchTab('${key}','youtubers')">▶ YouTuber</button>
+              <button class="study-tab" id="tab-${key}-investors" onclick="switchTab('${key}','investors')">🏆 著名投資家</button>
+            </div>
+
+            <div class="study-panel active" id="panel-${key}-books">
+              <div class="book-list">
+                ${m.books.map(b => `
+                  <div class="book-item">
+                    <div class="book-emoji">${b.emoji}</div>
+                    <div>
+                      <div class="book-title">${b.title}</div>
+                      <div class="book-author">${b.author}</div>
+                      <div class="book-note">${b.note}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="study-panel" id="panel-${key}-youtubers">
+              <div class="yt-list">
+                ${m.youtubers.map(y => `
+                  <div class="yt-item">
+                    <div class="yt-icon">${y.icon}</div>
+                    <div>
+                      <div class="yt-name">${y.name}</div>
+                      <div class="yt-focus">${y.focus}</div>
+                      <div class="yt-note">${y.note}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="study-panel" id="panel-${key}-investors">
+              <div class="inv-list">
+                ${m.investors.map(inv => `
+                  <div class="inv-item">
+                    <div class="inv-avatar">${inv.icon}</div>
+                    <div>
+                      <div class="inv-name">${inv.name}</div>
+                      <div class="inv-title">${inv.title}</div>
+                      <div class="inv-note">${inv.note}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      `;
+    }).join('')}
+
+    ${renderSimulator(topKeys[0])}
+
+    <div class="daytrade-section">
+      <div class="daytrade-toggle-wrap">
+        <button class="daytrade-toggle-btn" onclick="toggleDaytrade()">
+          <span>⚡</span> デイトレードについて知る（上級者向け）
+        </button>
+      </div>
+      <div id="daytrade-card" style="display:none;">
+        ${renderDaytradeCard()}
+      </div>
+    </div>
+
+    <div class="restart-wrap">
+      <button class="restart-btn" onclick="restart()">もう一度診断する</button>
+    </div>
+    <div class="disclaimer">
+      ※ この診断は一般的な傾向をもとにした参考情報です。<br>
+      投資判断はご自身の責任のもとで行ってください。元本割れのリスクがあります。
+    </div>
+  `;
+}
+
+// ─── Actions ────────────────────────────────────────────────────────────────
+function choose(value) {
+  answers[questions[currentQ].id] = value;
+  history.push(currentQ);
+  currentQ++;
+  if (currentQ >= questions.length) {
+    renderResult();
+  } else {
+    renderQuestion();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (!history.length) return;
+  currentQ = history.pop();
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  currentQ = 0;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  history.length = 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Simulator ──────────────────────────────────────────────────────────────
+const simRates = {
+  swing:    { label: 'スウィングトレード', rate: 15, min: 5,  max: 30 },
+  value:    { label: 'バリュー投資',       rate: 8,  min: 3,  max: 15 },
+  dividend: { label: '高配当・優待株',     rate: 5,  min: 3,  max: 8  },
+  growth:   { label: 'グロース投資',       rate: 20, min: 5,  max: 40 },
+  index:    { label: 'インデックスハイブリッド', rate: 6, min: 3, max: 10 },
+  position: { label: 'ポジショントレード', rate: 12, min: 4,  max: 20 }
+};
+
+function renderSimulator(topKey) {
+  const sr = simRates[topKey];
+  return `
+  <div class="sim-wrap">
+    <div class="sim-head">
+      <div class="sim-head-icon">📊</div>
+      <div>
+        <div class="sim-head-title">資産シミュレーター</div>
+        <div class="sim-head-sub">${sr.label}の想定利回り ${sr.rate}%/年 を自動設定（変更可）</div>
+      </div>
+    </div>
+    <div class="sim-body">
+      <div class="sim-mode-tabs">
+        <button class="sim-mode-tab active" id="sim-tab-growth" onclick="switchSimMode('growth')">
+          📈 元金・期間から<br>最終資産を計算
+        </button>
+        <button class="sim-mode-tab" id="sim-tab-reach" onclick="switchSimMode('reach')">
+          🎯 目標額から<br>到達期間を計算
+        </button>
+      </div>
+      <div id="sim-panel-growth">
+        <div class="sim-inputs">
+          <div class="sim-field">
+            <label>元金（初期投資額）</label>
+            <div class="sim-field-row">
+              <input class="sim-input" type="number" id="g-principal" value="100" min="1" placeholder="100">
+              <span class="sim-unit">万円</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>毎月の積立額（任意）</label>
+            <div class="sim-monthly-row">
+              <label class="sim-toggle">
+                <input type="checkbox" id="g-monthly-toggle" onchange="toggleMonthly()">
+                <span class="sim-slider"></span>
+              </label>
+              <span class="sim-toggle-label">毎月積立を追加する</span>
+            </div>
+            <div id="g-monthly-field" style="display:none; margin-top:8px;">
+              <div class="sim-field-row">
+                <input class="sim-input" type="number" id="g-monthly" value="3" min="0" placeholder="3">
+                <span class="sim-unit">万円 / 月</span>
+              </div>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>運用期間</label>
+            <div class="sim-field-row">
+              <input class="sim-input" type="number" id="g-years" value="10" min="1" max="50" placeholder="10">
+              <span class="sim-unit">年</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>想定年利回り（税引前）</label>
+            <div class="sim-field-row">
+              <input class="sim-input" type="number" id="g-rate" value="${sr.rate}" min="0.1" max="100" step="0.5" placeholder="${sr.rate}">
+              <span class="sim-unit">%</span>
+            </div>
+            <div class="sim-rate-note">💡 ${sr.label}の想定レンジ：${sr.min}〜${sr.max}%/年</div>
+          </div>
+        </div>
+        <button class="sim-run-btn" onclick="runGrowth()">計算する →</button>
+        <div id="sim-result-growth" class="sim-result"></div>
+      </div>
+      <div id="sim-panel-reach" style="display:none;">
+        <div class="sim-inputs">
+          <div class="sim-field">
+            <label>目標金額</label>
+            <div class="sim-field-row">
+              <input class="sim-input" type="number" id="r-target" value="1000" min="1" placeholder="1000">
+              <span class="sim-unit">万円</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>元金（初期投資額）</label>
+            <div class="sim-field-row">
+              <input class="sim-input" type="number" id="r-principal" value="100" min="1" placeholder="100">
+              <span class="sim-unit">万円</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>毎月の積立額（任意）</label>
+            <div class="sim-monthly-row">
+              <label class="sim-toggle">
+                <input type="checkbox" id="r-monthly-toggle" onchange="toggleMonthlyR()">
+                <span class="sim-slider"></span>
+              </label>
+              <span class="sim-toggle-label">毎月積立を追加する</span>
+            </div>
+            <div id="r-monthly-field" style="display:none; margin-top:8px;">
+              <div class="sim-field-row">
+                <input class="sim-input" type="number" id="r-monthly" value="3" min="0" placeholder="3">
+                <span class="sim-unit">万円 / 月</span>
+              </div>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>想定年利回り（税引前）</label>
+            <div class="sim-field-row">
+              <input class="sim-input" type="number" id="r-rate" value="${sr.rate}" min="0.1" max="100" step="0.5" placeholder="${sr.rate}">
+              <span class="sim-unit">%</span>
+            </div>
+            <div class="sim-rate-note">💡 ${sr.label}の想定レンジ：${sr.min}〜${sr.max}%/年</div>
+          </div>
+        </div>
+        <button class="sim-run-btn" onclick="runReach()">計算する →</button>
+        <div id="sim-result-reach" class="sim-result"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function switchSimMode(mode) {
+  document.getElementById('sim-tab-growth').classList.toggle('active', mode === 'growth');
+  document.getElementById('sim-tab-reach').classList.toggle('active', mode === 'reach');
+  document.getElementById('sim-panel-growth').style.display = mode === 'growth' ? '' : 'none';
+  document.getElementById('sim-panel-reach').style.display = mode === 'reach' ? '' : 'none';
+}
+
+function toggleMonthly() {
+  const on = document.getElementById('g-monthly-toggle').checked;
+  document.getElementById('g-monthly-field').style.display = on ? '' : 'none';
+}
+function toggleMonthlyR() {
+  const on = document.getElementById('r-monthly-toggle').checked;
+  document.getElementById('r-monthly-field').style.display = on ? '' : 'none';
+}
+
+function fmt(n) {
+  if (n >= 10000) return (n / 10000).toFixed(1) + '億円';
+  if (n >= 1)     return n.toFixed(0) + '万円';
+  return (n * 10000).toFixed(0) + '円';
+}
+
+function calcFV(principal, monthly, years, rate) {
+  const r = rate / 100;
+  let fv = principal * Math.pow(1 + r, years);
+  if (monthly > 0) {
+    const rm = r / 12;
+    const months = years * 12;
+    fv += monthly * ((Math.pow(1 + rm, months) - 1) / rm) * (1 + rm);
+  }
+  return fv;
+}
+
+function runGrowth() {
+  const principal = parseFloat(document.getElementById('g-principal').value) || 0;
+  const years     = parseInt(document.getElementById('g-years').value) || 0;
+  const rate      = parseFloat(document.getElementById('g-rate').value) || 0;
+  const useM      = document.getElementById('g-monthly-toggle').checked;
+  const monthly   = useM ? (parseFloat(document.getElementById('g-monthly').value) || 0) : 0;
+  if (principal <= 0 || years <= 0 || rate <= 0) return;
+  const totalInvest = principal + monthly * 12 * years;
+  const fv = calcFV(principal, monthly, years, rate);
+  const gain = fv - totalInvest;
+  const points = [];
+  for (let y = 0; y <= years; y++) {
+    points.push({ y, invest: principal + monthly * 12 * y, fv: calcFV(principal, monthly, y, rate) });
+  }
+  document.getElementById('sim-result-growth').innerHTML = `
+    <div class="sim-result-cards">
+      <div class="sim-result-card">
+        <div class="sim-result-label">総投資額</div>
+        <div class="sim-result-value">${fmt(totalInvest)}</div>
+        <div class="sim-result-sub">${years}年間</div>
+      </div>
+      <div class="sim-result-card highlight">
+        <div class="sim-result-label">最終資産（税引前）</div>
+        <div class="sim-result-value gold">${fmt(fv)}</div>
+        <div class="sim-result-sub">約${(fv/totalInvest).toFixed(1)}倍</div>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">運用益</div>
+        <div class="sim-result-value">+${fmt(gain)}</div>
+        <div class="sim-result-sub">利益率 +${((gain/totalInvest)*100).toFixed(0)}%</div>
+      </div>
+    </div>
+    ${drawChart(points, years)}
+    <div class="sim-breakdown">
+      <div class="sim-breakdown-row"><span>元金</span><span>${fmt(principal)}</span></div>
+      ${monthly > 0 ? `<div class="sim-breakdown-row"><span>積立合計（${monthly}万×${years*12}ヶ月）</span><span>${fmt(monthly*12*years)}</span></div>` : ''}
+      <div class="sim-breakdown-row"><span>運用益（年利 ${rate}%）</span><span>+${fmt(gain)}</span></div>
+      <div class="sim-breakdown-row total"><span>最終資産（税引前）</span><span>${fmt(fv)}</span></div>
+      <div class="sim-breakdown-row" style="font-size:10px;background:transparent;color:var(--text-muted)">
+        <span>※税引後目安（約20%課税）</span><span>≈ ${fmt(principal + totalInvest - principal + gain * 0.8)}</span>
+      </div>
+    </div>`;
+}
+
+function runReach() {
+  const target    = parseFloat(document.getElementById('r-target').value) || 0;
+  const principal = parseFloat(document.getElementById('r-principal').value) || 0;
+  const rate      = parseFloat(document.getElementById('r-rate').value) || 0;
+  const useM      = document.getElementById('r-monthly-toggle').checked;
+  const monthly   = useM ? (parseFloat(document.getElementById('r-monthly').value) || 0) : 0;
+  if (target <= principal) {
+    document.getElementById('sim-result-reach').innerHTML = `<div style="text-align:center;font-size:12px;color:#C94C4C;margin-top:12px;">目標額は元金より大きい値を入力してください。</div>`;
+    return;
+  }
+  if (principal <= 0 || rate <= 0 || target <= 0) return;
+  let reachYear = null;
+  const points = [{ y: 0, invest: principal, fv: principal }];
+  for (let y = 1; y <= 100; y++) {
+    const fv = calcFV(principal, monthly, y, rate);
+    const invest = principal + monthly * 12 * y;
+    points.push({ y, invest, fv });
+    if (fv >= target && reachYear === null) { reachYear = y; break; }
+  }
+  if (!reachYear) {
+    document.getElementById('sim-result-reach').innerHTML = `<div style="text-align:center;font-size:12px;color:#C94C4C;margin-top:12px;">100年以内には到達しない計算になります。元金・利回り・積立額を見直してみましょう。</div>`;
+    return;
+  }
+  const fvAtReach   = calcFV(principal, monthly, reachYear, rate);
+  const totalInvest = principal + monthly * 12 * reachYear;
+  const gain = fvAtReach - totalInvest;
+  document.getElementById('sim-result-reach').innerHTML = `
+    <div class="sim-result-cards">
+      <div class="sim-result-card highlight">
+        <div class="sim-result-label">目標達成まで</div>
+        <div class="sim-result-value gold">${reachYear}年</div>
+        <div class="sim-result-sub">${fmt(target)}に到達</div>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">総投資額</div>
+        <div class="sim-result-value">${fmt(totalInvest)}</div>
+        <div class="sim-result-sub">${reachYear}年間</div>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">運用益</div>
+        <div class="sim-result-value">+${fmt(gain)}</div>
+        <div class="sim-result-sub">利益率 +${((gain/totalInvest)*100).toFixed(0)}%</div>
+      </div>
+    </div>
+    ${drawChart(points, reachYear, target)}
+    <div class="sim-breakdown">
+      <div class="sim-breakdown-row"><span>元金</span><span>${fmt(principal)}</span></div>
+      ${monthly > 0 ? `<div class="sim-breakdown-row"><span>積立合計</span><span>${fmt(monthly*12*reachYear)}</span></div>` : ''}
+      <div class="sim-breakdown-row"><span>運用益（年利 ${rate}%）</span><span>+${fmt(gain)}</span></div>
+      <div class="sim-breakdown-row total"><span>${reachYear}年後の資産（税引前）</span><span>${fmt(fvAtReach)}</span></div>
+    </div>`;
+}
+
+function drawChart(points, maxYear, targetLine) {
+  const W = 560, H = 200, PL = 52, PR = 16, PT = 14, PB = 28;
+  const iW = W - PL - PR, iH = H - PT - PB;
+  const maxVal = Math.max(...points.map(p => p.fv), targetLine || 0) * 1.08;
+  const xScale = y  => PL + (y / maxYear) * iW;
+  const yScale = v  => PT + iH - (v / maxVal) * iH;
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map(r => r * maxVal);
+  const investPath = points.map((p,i) => `${i===0?'M':'L'}${xScale(p.y).toFixed(1)},${yScale(p.invest).toFixed(1)}`).join(' ');
+  const fvPath     = points.map((p,i) => `${i===0?'M':'L'}${xScale(p.y).toFixed(1)},${yScale(p.fv).toFixed(1)}`).join(' ');
+  const areaPath   = fvPath + ` L${xScale(points[points.length-1].y).toFixed(1)},${yScale(0).toFixed(1)} L${xScale(0).toFixed(1)},${yScale(0).toFixed(1)} Z`;
+  const targetSVG  = targetLine ? `
+    <line x1="${PL}" y1="${yScale(targetLine).toFixed(1)}" x2="${W-PR}" y2="${yScale(targetLine).toFixed(1)}" stroke="#C9A84C" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.7"/>
+    <text x="${W-PR-2}" y="${(yScale(targetLine)-4).toFixed(1)}" text-anchor="end" font-size="9" fill="#C9A84C">目標 ${fmt(targetLine)}</text>` : '';
+  return `
+  <div class="sim-chart-wrap">
+    <div class="sim-chart-title">資産推移グラフ（万円）</div>
+    <svg class="sim-chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#C9A84C" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${yTicks.map(v => `<line x1="${PL}" y1="${yScale(v).toFixed(1)}" x2="${W-PR}" y2="${yScale(v).toFixed(1)}" stroke="#E8E4D8" stroke-width="1"/>`).join('')}
+      ${yTicks.filter((_,i)=>i>0).map(v => `<text x="${PL-5}" y="${(yScale(v)+3).toFixed(1)}" text-anchor="end" font-size="9" fill="#9A8A7A">${fmt(v)}</text>`).join('')}
+      ${Array.from({length: Math.min(maxYear,10)+1}, (_,i) => Math.round(i * maxYear / Math.min(maxYear,10))).filter((v,i,a)=>a.indexOf(v)===i).map(y => `<text x="${xScale(y).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9" fill="#9A8A7A">${y}年</text>`).join('')}
+      <path d="${areaPath}" fill="url(#simGrad)"/>
+      <path d="${investPath}" fill="none" stroke="#B0C8E0" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <path d="${fvPath}" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${targetSVG}
+      <line x1="${PL+4}" y1="${PT+8}" x2="${PL+18}" y2="${PT+8}" stroke="#C9A84C" stroke-width="2.5"/>
+      <text x="${PL+22}" y="${PT+12}" font-size="9" fill="#7A6A50">運用資産</text>
+      <line x1="${PL+74}" y1="${PT+8}" x2="${PL+88}" y2="${PT+8}" stroke="#B0C8E0" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="${PL+92}" y="${PT+12}" font-size="9" fill="#7A6A50">投資元本</text>
+    </svg>
+  </div>`;
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
